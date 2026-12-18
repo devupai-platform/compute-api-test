@@ -1,0 +1,3354 @@
+{
+  "format": "compute-api-test.public/1",
+  "tool": {
+    "name": "compute-api-test",
+    "version": "0.9.0-internal",
+    "script_sha256": null
+  },
+  "run": {
+    "tag": null,
+    "mode": "full",
+    "date": "2026-12-18T16:29:17Z",
+    "powershell": "7.7.1",
+    "api_base": "https://api.devupai.com",
+    "sdk_free": true,
+    "gpu_type_name": "RTX PRO 4000",
+    "template_name": "PyTorch 2.15 · CUDA 13.2 · Ubuntu 24.04",
+    "device": "NVIDIA RTX PRO 4000 Blackwell",
+    "versions": {
+      "cuda": "13.2",
+      "torch": "2.15.0+cu132",
+      "driver": "595.112.13"
+    },
+    "fleet_size": 3,
+    "automatic_delete_minutes": 40,
+    "wall_clock_limit_minutes": 240,
+    "settlement_wait_minutes": 40,
+    "minimum_running_minutes": 15,
+    "completed": true,
+    "cleanup_verified": true,
+    "mechanics": {
+      "container_disk_gb": 20,
+      "sequential_reads": 200,
+      "concurrency_levels": [
+        5,
+        10
+      ],
+      "concurrent_samples": 60,
+      "min_poll_ms": 2000,
+      "reset_margin_ms": 250,
+      "parallel_go_delay_ms": 3000,
+      "lost_answer_min_cancel_ms": 200,
+      "lost_answer_max_sends": 60,
+      "create_retry_max": 6,
+      "pause_reserve_factor": 2,
+      "manual_lines_max": 50,
+      "sweep_max_pages": 20,
+      "max_stored_request_ids": 500,
+      "max_text_chars": 300
+    }
+  },
+  "preflight": {
+    "gates": [
+      {
+        "gate": "holds",
+        "passed": true
+      },
+      {
+        "gate": "live-instance cap",
+        "passed": true
+      },
+      {
+        "gate": "stock",
+        "passed": null
+      },
+      {
+        "gate": "fleet key cap",
+        "passed": true
+      },
+      {
+        "gate": "limit-test key spending limit",
+        "passed": true
+      },
+      {
+        "gate": "limit-test key look-ahead",
+        "passed": true
+      },
+      {
+        "gate": "limit-test key live rows",
+        "passed": true
+      },
+      {
+        "gate": "scope read-only key",
+        "passed": true
+      },
+      {
+        "gate": "budget",
+        "passed": true
+      }
+    ]
+  },
+  "summary": {
+    "scenarios": 21,
+    "pass": 20,
+    "fail": 1,
+    "inconclusive": 0,
+    "skipped": 0
+  },
+  "scenarios": [
+    {
+      "id": "A1",
+      "name": "A1 latency",
+      "status": "FAIL",
+      "skip_reason": null,
+      "pass_rule": "Sequential reads over gpu-types, limits and quotes, then requests at 5 and at 10 in parallel; each read waits for room in the live X-RateLimit-* headers; every answer is 2xx.",
+      "duration_ms": 239019,
+      "observed": {
+        "sequential": {
+          "samples": 200,
+          "p50_ms": 135,
+          "p95_ms": 391,
+          "p99_ms": 631,
+          "max_ms": 1919,
+          "non_2xx": 0,
+          "samples_ms": [
+            165,
+            393,
+            146,
+            132,
+            375,
+            134,
+            127,
+            375,
+            133,
+            126,
+            376,
+            152,
+            128,
+            387,
+            141,
+            129,
+            375,
+            135,
+            124,
+            370,
+            148,
+            126,
+            376,
+            131,
+            127,
+            379,
+            142,
+            128,
+            372,
+            135,
+            127,
+            376,
+            149,
+            125,
+            370,
+            132,
+            124,
+            373,
+            135,
+            126,
+            376,
+            139,
+            133,
+            381,
+            144,
+            131,
+            373,
+            132,
+            127,
+            374,
+            134,
+            127,
+            382,
+            131,
+            124,
+            374,
+            131,
+            125,
+            374,
+            138,
+            124,
+            372,
+            139,
+            126,
+            373,
+            135,
+            128,
+            381,
+            144,
+            134,
+            379,
+            129,
+            124,
+            381,
+            135,
+            125,
+            378,
+            137,
+            123,
+            371,
+            134,
+            122,
+            369,
+            130,
+            126,
+            369,
+            133,
+            127,
+            369,
+            134,
+            123,
+            371,
+            141,
+            130,
+            391,
+            133,
+            132,
+            473,
+            133,
+            125,
+            374,
+            134,
+            123,
+            371,
+            134,
+            1581,
+            631,
+            135,
+            123,
+            375,
+            134,
+            125,
+            406,
+            130,
+            124,
+            367,
+            424,
+            134,
+            404,
+            138,
+            130,
+            373,
+            1919,
+            126,
+            446,
+            146,
+            130,
+            376,
+            140,
+            131,
+            377,
+            136,
+            135,
+            379,
+            146,
+            131,
+            380,
+            148,
+            128,
+            381,
+            138,
+            136,
+            379,
+            136,
+            123,
+            382,
+            147,
+            136,
+            380,
+            135,
+            127,
+            373,
+            133,
+            126,
+            377,
+            142,
+            128,
+            378,
+            134,
+            126,
+            375,
+            134,
+            125,
+            381,
+            142,
+            135,
+            383,
+            139,
+            133,
+            374,
+            146,
+            127,
+            382,
+            134,
+            125,
+            375,
+            132,
+            124,
+            374,
+            131,
+            125,
+            371,
+            134,
+            124,
+            375,
+            133,
+            128,
+            374,
+            133,
+            129,
+            373,
+            135,
+            127,
+            400,
+            133,
+            127,
+            377,
+            135,
+            128,
+            373
+          ]
+        },
+        "concurrency": {
+          "level_5": {
+            "samples": 60,
+            "p50_ms": 174,
+            "p95_ms": 2864,
+            "p99_ms": 3149,
+            "max_ms": 3149,
+            "non_2xx": 11,
+            "samples_ms": [
+              392,
+              396,
+              404,
+              618,
+              708,
+              385,
+              3125,
+              3149,
+              2754,
+              2864,
+              2942,
+              185,
+              188,
+              197,
+              511,
+              520,
+              385,
+              408,
+              406,
+              142,
+              134,
+              134,
+              130,
+              131,
+              159,
+              176,
+              131,
+              145,
+              147,
+              400,
+              429,
+              371,
+              135,
+              137,
+              137,
+              427,
+              428,
+              123,
+              120,
+              121,
+              151,
+              155,
+              155,
+              174,
+              396,
+              416,
+              417,
+              116,
+              115,
+              115,
+              102,
+              406,
+              399,
+              106,
+              109,
+              106,
+              134,
+              138,
+              127,
+              132
+            ]
+          },
+          "level_10": {
+            "samples": 60,
+            "p50_ms": 212,
+            "p95_ms": 749,
+            "p99_ms": 1004,
+            "max_ms": 1004,
+            "non_2xx": 0,
+            "samples_ms": [
+              265,
+              267,
+              495,
+              531,
+              537,
+              276,
+              586,
+              150,
+              185,
+              749,
+              924,
+              207,
+              967,
+              723,
+              1004,
+              157,
+              155,
+              655,
+              186,
+              208,
+              212,
+              666,
+              658,
+              180,
+              640,
+              165,
+              173,
+              191,
+              664,
+              182,
+              189,
+              169,
+              173,
+              151,
+              178,
+              179,
+              213,
+              199,
+              643,
+              224,
+              204,
+              711,
+              709,
+              709,
+              744,
+              190,
+              189,
+              686,
+              669,
+              198,
+              685,
+              220,
+              641,
+              158,
+              145,
+              208,
+              128,
+              129,
+              584,
+              155
+            ]
+          }
+        },
+        "rate_limited_429": 11,
+        "paced_waits": 2
+      }
+    },
+    {
+      "id": "A2",
+      "name": "A2 error contract",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "Every deliberate bad request answers its documented status and error.code with an x-request-id; no 5xx.",
+      "duration_ms": 55365,
+      "observed": {
+        "requests": 23,
+        "as_expected": 23,
+        "answers_5xx": 0,
+        "answers": [
+          {
+            "request": "create, no body",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "create, body not JSON",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "create, no Idempotency-Key",
+            "status": 400,
+            "code": "idempotency_key_required",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "idempotency_key_required",
+            "as_expected": true
+          },
+          {
+            "request": "create, bad Idempotency-Key",
+            "status": 400,
+            "code": "idempotency_key_required",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "idempotency_key_required",
+            "as_expected": true
+          },
+          {
+            "request": "quote, unknown field",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "quote, unknown GPU type",
+            "status": 400,
+            "code": "invalid_gpu",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "invalid_gpu",
+            "as_expected": true
+          },
+          {
+            "request": "quote, body not JSON",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "quote, no body",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "get, unknown instance id",
+            "status": 404,
+            "code": "not_found",
+            "request_id_present": true,
+            "expected_status": 404,
+            "expected_code": "not_found",
+            "as_expected": true
+          },
+          {
+            "request": "get, malformed instance id",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "delete, unknown instance id",
+            "status": 404,
+            "code": "not_found",
+            "request_id_present": true,
+            "expected_status": 404,
+            "expected_code": "not_found",
+            "as_expected": true
+          },
+          {
+            "request": "stop, unknown instance id",
+            "status": 404,
+            "code": "not_found",
+            "request_id_present": true,
+            "expected_status": 404,
+            "expected_code": "not_found",
+            "as_expected": true
+          },
+          {
+            "request": "start, unknown instance id",
+            "status": 404,
+            "code": "not_found",
+            "request_id_present": true,
+            "expected_status": 404,
+            "expected_code": "not_found",
+            "as_expected": true
+          },
+          {
+            "request": "credentials, unknown instance id",
+            "status": 404,
+            "code": "not_found",
+            "request_id_present": true,
+            "expected_status": 404,
+            "expected_code": "not_found",
+            "as_expected": true
+          },
+          {
+            "request": "charges, unknown instance id",
+            "status": 404,
+            "code": "not_found",
+            "request_id_present": true,
+            "expected_status": 404,
+            "expected_code": "not_found",
+            "as_expected": true
+          },
+          {
+            "request": "get, unknown volume id",
+            "status": 404,
+            "code": "network_volume_not_found",
+            "request_id_present": true,
+            "expected_status": 404,
+            "expected_code": "network_volume_not_found",
+            "as_expected": true
+          },
+          {
+            "request": "get, malformed volume id",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "wrong method, PUT instances",
+            "status": 405,
+            "code": "method_not_allowed",
+            "request_id_present": true,
+            "expected_status": 405,
+            "expected_code": "method_not_allowed",
+            "as_expected": true
+          },
+          {
+            "request": "wrong method, PATCH limits",
+            "status": 405,
+            "code": "method_not_allowed",
+            "request_id_present": true,
+            "expected_status": 405,
+            "expected_code": "method_not_allowed",
+            "as_expected": true
+          },
+          {
+            "request": "name filter too long",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "status filter stopping",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "include value not accepted",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          },
+          {
+            "request": "usage, start_time not Unix seconds",
+            "status": 400,
+            "code": "validation_error",
+            "request_id_present": true,
+            "expected_status": 400,
+            "expected_code": "validation_error",
+            "as_expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "name": "A3 rate headers",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "X-RateLimit-Limit, -Remaining and -Reset on every A1 and A2 answer counted in a rate class (all but the 405s).",
+      "duration_ms": 5,
+      "observed": {
+        "answers_checked": 341,
+        "with_all_three_headers": 341,
+        "missing": 0,
+        "exempt_405": 2,
+        "missing_examples": [],
+        "intentional_429": 0
+      }
+    },
+    {
+      "id": "A4",
+      "name": "A4 key isolation",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "Every isolation case that runs is refused with its documented status and code; no Access-Control-Allow-Origin header on compute answers.",
+      "duration_ms": 417,
+      "observed": {
+        "refused_as_documented": "6/6",
+        "cases": [
+          {
+            "case": "model key on a compute route",
+            "status": 403,
+            "code": "compute_key_required",
+            "request_id_present": true,
+            "access_control_allow_origin_absent": true,
+            "acao_judged": true,
+            "from_preflight_probe": false,
+            "expected_status": 403,
+            "expected_code": "compute_key_required",
+            "as_expected": true
+          },
+          {
+            "case": "compute key on a model route",
+            "status": 401,
+            "code": "invalid_api_key",
+            "request_id_present": true,
+            "access_control_allow_origin_absent": false,
+            "acao_judged": false,
+            "from_preflight_probe": false,
+            "expected_status": 401,
+            "expected_code": "invalid_api_key",
+            "as_expected": true
+          },
+          {
+            "case": "read-only key creating an instance",
+            "status": 403,
+            "code": "compute_scope_insufficient",
+            "request_id_present": true,
+            "access_control_allow_origin_absent": true,
+            "acao_judged": true,
+            "from_preflight_probe": true,
+            "expected_status": 403,
+            "expected_code": "compute_scope_insufficient",
+            "as_expected": true
+          },
+          {
+            "case": "no key",
+            "status": 401,
+            "code": "missing_api_key",
+            "request_id_present": true,
+            "access_control_allow_origin_absent": true,
+            "acao_judged": true,
+            "from_preflight_probe": false,
+            "expected_status": 401,
+            "expected_code": "missing_api_key",
+            "as_expected": true
+          },
+          {
+            "case": "write request with a cookie",
+            "status": 403,
+            "code": "forbidden_origin",
+            "request_id_present": true,
+            "access_control_allow_origin_absent": true,
+            "acao_judged": true,
+            "from_preflight_probe": false,
+            "expected_status": 403,
+            "expected_code": "forbidden_origin",
+            "as_expected": true
+          },
+          {
+            "case": "CORS preflight with an Origin",
+            "status": 204,
+            "code": null,
+            "request_id_present": true,
+            "access_control_allow_origin_absent": true,
+            "acao_judged": true,
+            "from_preflight_probe": false,
+            "expected_status": 204,
+            "expected_code": null,
+            "as_expected": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "name": "E3 unknown instance id",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "GET, stop and DELETE of an unknown instance id of the right shape answer 404 not_found.",
+      "duration_ms": 669,
+      "observed": {
+        "get": {
+          "status": 404,
+          "code": "not_found"
+        },
+        "stop": {
+          "status": 404,
+          "code": "not_found"
+        },
+        "delete": {
+          "status": 404,
+          "code": "not_found"
+        }
+      }
+    },
+    {
+      "id": "B1",
+      "name": "B1 idempotency storm",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "Ten parallel creates with one Idempotency-Key and one body give one instance; replays return the same id; a list by name shows exactly one; the same key with another body answers 422 idempotency_key_reused; only that id carries charge lines.",
+      "duration_ms": 17542,
+      "observed": {
+        "calls": [
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2279,
+            "sent_offset_ms": 36,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2292,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2298,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2287,
+            "sent_offset_ms": 36,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2325,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2327,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2336,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2342,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 2343,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#3",
+            "status": 429,
+            "code": "concurrency_limit_exceeded",
+            "idempotent_replayed": false,
+            "ms": 7144,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          },
+          {
+            "instance": "#1",
+            "status": 201,
+            "code": null,
+            "idempotent_replayed": false,
+            "ms": 9470,
+            "sent_offset_ms": 23,
+            "no_answer": false
+          }
+        ],
+        "storm_first_answers_201": 1,
+        "storm_other_answers": 0,
+        "ids_seen_for_1": 1,
+        "charges_check_status": "PASS",
+        "follow_ups_same_key": {
+          "#3": {
+            "final_status": 201,
+            "final_code": null,
+            "attempts": [
+              {
+                "status": 201,
+                "code": null,
+                "idempotent_replayed": false,
+                "ms": 4418,
+                "no_answer": false
+              }
+            ]
+          }
+        },
+        "replay_after_storm": {
+          "status": 201,
+          "idempotent_replayed": true,
+          "same_id": true
+        },
+        "list_by_name": {
+          "status": 200,
+          "count": 1,
+          "same_id": true
+        },
+        "same_key_other_body": {
+          "status": 422,
+          "code": "idempotency_key_reused"
+        },
+        "created": {
+          "#1": true,
+          "#3": true
+        },
+        "charges_check": {
+          "ids_seen": 1,
+          "ids_with_charge_lines": 1,
+          "ids_not_settled": 0
+        }
+      }
+    },
+    {
+      "id": "E1",
+      "name": "E1 lost answer then retry",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "A create whose answer is lost, sent again with the same Idempotency-Key and body, ends with one 201 and exactly one instance, the only one with charge lines.",
+      "duration_ms": 4898,
+      "observed": {
+        "cancel_after_ms": 2209,
+        "time_to_recover_ms": 4683,
+        "ids_seen_for_2": 1,
+        "charges_check_status": "PASS",
+        "first_send": {
+          "answered": false,
+          "status": 0,
+          "outcome": "no answer (TaskCanceledException)"
+        },
+        "retries_same_key": [
+          {
+            "status": 409,
+            "code": "duplicate_request",
+            "idempotent_replayed": false,
+            "ms": 213,
+            "no_answer": false
+          },
+          {
+            "status": 201,
+            "code": null,
+            "idempotent_replayed": true,
+            "ms": 232,
+            "no_answer": false
+          }
+        ],
+        "final": {
+          "status": 201,
+          "code": null,
+          "idempotent_replayed": true
+        },
+        "list_by_name": {
+          "status": 200,
+          "count": 1,
+          "same_id": true
+        },
+        "charges_check": {
+          "ids_seen": 1,
+          "ids_with_charge_lines": 1,
+          "ids_not_settled": 0
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "name": "B2 time to running",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "Each created instance reaches running with its connection details; the times from create sent to 201 and to running are recorded.",
+      "duration_ms": 4811,
+      "observed": {
+        "instances": {
+          "#1": {
+            "status": "running",
+            "t1_ms": 9493,
+            "t2_ms": 21401,
+            "auto_terminate_at": 1797610933,
+            "started_at": 1797608533,
+            "auto_terminate_at_is_started_plus_minutes": true,
+            "connection_offered": true
+          },
+          "#2": {
+            "status": "running",
+            "t1_ms": 4683,
+            "t2_ms": 8304,
+            "auto_terminate_at": 1797610943,
+            "started_at": 1797608543,
+            "auto_terminate_at_is_started_plus_minutes": true,
+            "connection_offered": true
+          },
+          "#3": {
+            "status": "running",
+            "t1_ms": 13937,
+            "t2_ms": 24226,
+            "auto_terminate_at": 1797610938,
+            "started_at": 1797608538,
+            "auto_terminate_at_is_started_plus_minutes": true,
+            "connection_offered": true
+          }
+        },
+        "poll_interval_ms": {
+          "floor": 2000,
+          "used_max": null
+        }
+      }
+    },
+    {
+      "id": "B3",
+      "name": "B3 time to first GPU compute",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "On each running instance, bench.py finds the CUDA device of the GPU type ordered and finishes a first computation; the time from create sent to first GPU compute is recorded.",
+      "duration_ms": 27,
+      "observed": {
+        "manual_file": {
+          "found": true,
+          "lines": 3,
+          "valid": 3,
+          "not_valid": []
+        },
+        "pause": {
+          "allowance_ms": 2335007,
+          "pause_ms": 84835,
+          "reserve_ms": 48452,
+          "overran": false,
+          "fleet_after": {
+            "#1": "running",
+            "#2": "running",
+            "#3": "running"
+          }
+        },
+        "instances": {
+          "#1": {
+            "epoch_ms": {
+              "t0_create_sent": 1797608525292,
+              "t1_201_received": 1797608534785,
+              "t2_running_seen": 1797608546693,
+              "t3_bench_started": 1797608598897,
+              "t4_cuda_found": 1797608601086,
+              "t5_first_compute": 1797608601202
+            },
+            "ms_from_t0": {
+              "t1": 9493,
+              "t2": 21401,
+              "t3": 73605,
+              "t4": 75794,
+              "t5": 75910
+            },
+            "time_to_first_gpu_compute_ms": 75910,
+            "manual_step_ms": 52204,
+            "clocks_consistent": true,
+            "device": "NVIDIA RTX PRO 4000 Blackwell",
+            "matches_gpu_type": true,
+            "on_instance_ms": {
+              "cuda_found_after_bench_start": 2189,
+              "first_compute_after_bench_start": 2305
+            },
+            "nvidia_smi": {
+              "name": "NVIDIA RTX PRO 4000 Blackwell",
+              "memory_total_mib": 24467,
+              "driver_version": "595.112.13"
+            },
+            "versions": {
+              "python": "3.12.3",
+              "torch": "2.15.0+cu132",
+              "cuda": "13.2",
+              "cudnn": 92600,
+              "driver": "595.112.13"
+            },
+            "match_tokens": {
+              "device": [
+                "rtx",
+                "pro",
+                "4000",
+                "blackwell"
+              ],
+              "nvidia_smi_name": [
+                "rtx",
+                "pro",
+                "4000",
+                "blackwell"
+              ],
+              "gpu_type_name": [
+                "rtx",
+                "pro",
+                "4000"
+              ]
+            }
+          },
+          "#2": {
+            "epoch_ms": {
+              "t0_create_sent": 1797608539828,
+              "t1_201_received": 1797608544511,
+              "t2_running_seen": 1797608548132,
+              "t3_bench_started": 1797608606109,
+              "t4_cuda_found": 1797608608255,
+              "t5_first_compute": 1797608608368
+            },
+            "ms_from_t0": {
+              "t1": 4683,
+              "t2": 8304,
+              "t3": 66281,
+              "t4": 68427,
+              "t5": 68540
+            },
+            "time_to_first_gpu_compute_ms": 68540,
+            "manual_step_ms": 57977,
+            "clocks_consistent": true,
+            "device": "NVIDIA RTX PRO 4000 Blackwell",
+            "matches_gpu_type": true,
+            "on_instance_ms": {
+              "cuda_found_after_bench_start": 2146,
+              "first_compute_after_bench_start": 2259
+            },
+            "nvidia_smi": {
+              "name": "NVIDIA RTX PRO 4000 Blackwell",
+              "memory_total_mib": 24467,
+              "driver_version": "595.112.13"
+            },
+            "versions": {
+              "python": "3.12.3",
+              "torch": "2.15.0+cu132",
+              "cuda": "13.2",
+              "cudnn": 92600,
+              "driver": "595.112.13"
+            },
+            "match_tokens": {
+              "device": [
+                "rtx",
+                "pro",
+                "4000",
+                "blackwell"
+              ],
+              "nvidia_smi_name": [
+                "rtx",
+                "pro",
+                "4000",
+                "blackwell"
+              ],
+              "gpu_type_name": [
+                "rtx",
+                "pro",
+                "4000"
+              ]
+            }
+          },
+          "#3": {
+            "epoch_ms": {
+              "t0_create_sent": 1797608525292,
+              "t1_201_received": 1797608539229,
+              "t2_running_seen": 1797608549518,
+              "t3_bench_started": 1797608613288,
+              "t4_cuda_found": 1797608615254,
+              "t5_first_compute": 1797608615367
+            },
+            "ms_from_t0": {
+              "t1": 13937,
+              "t2": 24226,
+              "t3": 87996,
+              "t4": 89962,
+              "t5": 90075
+            },
+            "time_to_first_gpu_compute_ms": 90075,
+            "manual_step_ms": 63770,
+            "clocks_consistent": true,
+            "device": "NVIDIA RTX PRO 4000 Blackwell",
+            "matches_gpu_type": true,
+            "on_instance_ms": {
+              "cuda_found_after_bench_start": 1966,
+              "first_compute_after_bench_start": 2079
+            },
+            "nvidia_smi": {
+              "name": "NVIDIA RTX PRO 4000 Blackwell",
+              "memory_total_mib": 24467,
+              "driver_version": "595.112.13"
+            },
+            "versions": {
+              "python": "3.12.3",
+              "torch": "2.15.0+cu132",
+              "cuda": "13.2",
+              "cudnn": 92600,
+              "driver": "595.112.13"
+            },
+            "match_tokens": {
+              "device": [
+                "rtx",
+                "pro",
+                "4000",
+                "blackwell"
+              ],
+              "nvidia_smi_name": [
+                "rtx",
+                "pro",
+                "4000",
+                "blackwell"
+              ],
+              "gpu_type_name": [
+                "rtx",
+                "pro",
+                "4000"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "B4",
+      "name": "B4 benchmark",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "On each running instance, bench.py measures BF16 matrix multiply, device memory copy and host transfers; the spread between instances is recorded.",
+      "duration_ms": 12,
+      "observed": {
+        "per_instance": {
+          "#1": {
+            "ok": true,
+            "device": "NVIDIA RTX PRO 4000 Blackwell",
+            "bf16_matmul_tflops_median": 70.68,
+            "bf16_matmul_tflops_cv_percent": 0.385,
+            "device_memory_copy_gb_s_median": 552.8,
+            "host_to_device_gb_s_median": 28.0,
+            "device_to_host_gb_s_median": 28.26,
+            "cuda_init_ms": 112.521,
+            "peak_gpu_memory_gib": 2.0,
+            "bench_total_s": 4.6,
+            "settings": {
+              "matrix_n": 8192,
+              "warmup": 10,
+              "rounds": 100,
+              "copy_bytes": 1073741824,
+              "copy_warmup": 3,
+              "copy_rounds": 20,
+              "transfer_bytes": 268435456,
+              "transfer_warmup": 2,
+              "transfer_rounds": 10
+            },
+            "raw": {
+              "matmul_ms": [
+                15.5727,
+                15.5583,
+                15.49,
+                15.3487,
+                15.311,
+                15.2786,
+                15.3146,
+                15.3567,
+                15.4083,
+                15.4492,
+                15.4952,
+                15.5197,
+                15.5194,
+                15.5197,
+                15.509,
+                15.515,
+                15.5,
+                15.5127,
+                15.5151,
+                15.5371,
+                15.5217,
+                15.5223,
+                15.5282,
+                15.5275,
+                15.5601,
+                15.5516,
+                15.5523,
+                15.5593,
+                15.5646,
+                15.5582,
+                15.5478,
+                15.5512,
+                15.5496,
+                15.5513,
+                15.5543,
+                15.5664,
+                15.5744,
+                15.574,
+                15.5692,
+                15.5671,
+                15.5713,
+                15.5711,
+                15.5656,
+                15.5795,
+                15.5764,
+                15.5694,
+                15.5625,
+                15.5533,
+                15.562,
+                15.568,
+                15.5768,
+                15.5669,
+                15.5745,
+                15.5787,
+                15.5819,
+                15.5719,
+                15.5779,
+                15.5663,
+                15.5785,
+                15.5836,
+                15.5866,
+                15.588,
+                15.6009,
+                15.5954,
+                15.588,
+                15.5747,
+                15.5839,
+                15.5957,
+                15.5722,
+                15.5753,
+                15.5868,
+                15.5975,
+                15.5908,
+                15.5931,
+                15.5885,
+                15.5849,
+                15.5411,
+                15.531,
+                15.5391,
+                15.5488,
+                15.5516,
+                15.5389,
+                15.5466,
+                15.5719,
+                15.536,
+                15.5481,
+                15.5372,
+                15.5531,
+                15.5505,
+                15.5755,
+                15.5406,
+                15.5489,
+                15.5503,
+                15.5453,
+                15.5536,
+                15.5655,
+                15.5625,
+                15.5354,
+                15.5511,
+                15.5396
+              ],
+              "bf16_tflops": [
+                70.6049,
+                70.6704,
+                70.982,
+                71.6355,
+                71.812,
+                71.9644,
+                71.7949,
+                71.5983,
+                71.3583,
+                71.1697,
+                70.9582,
+                70.8461,
+                70.8476,
+                70.8463,
+                70.8953,
+                70.8676,
+                70.9364,
+                70.8783,
+                70.867,
+                70.7668,
+                70.8371,
+                70.8343,
+                70.8073,
+                70.8105,
+                70.6621,
+                70.7006,
+                70.6976,
+                70.6659,
+                70.6416,
+                70.6707,
+                70.7183,
+                70.7028,
+                70.7098,
+                70.7022,
+                70.6884,
+                70.6338,
+                70.5972,
+                70.5991,
+                70.6209,
+                70.6305,
+                70.6114,
+                70.6125,
+                70.6371,
+                70.5745,
+                70.5881,
+                70.6201,
+                70.6515,
+                70.6931,
+                70.6537,
+                70.6264,
+                70.5866,
+                70.6313,
+                70.5971,
+                70.5781,
+                70.5633,
+                70.6088,
+                70.5817,
+                70.6341,
+                70.579,
+                70.5556,
+                70.5423,
+                70.5359,
+                70.4773,
+                70.5023,
+                70.5356,
+                70.5961,
+                70.5545,
+                70.501,
+                70.6074,
+                70.5932,
+                70.5413,
+                70.4928,
+                70.5229,
+                70.5129,
+                70.5335,
+                70.5497,
+                70.7487,
+                70.7945,
+                70.7579,
+                70.7135,
+                70.7006,
+                70.7586,
+                70.7236,
+                70.6087,
+                70.7719,
+                70.7168,
+                70.7662,
+                70.6943,
+                70.7057,
+                70.5923,
+                70.7507,
+                70.713,
+                70.7068,
+                70.7295,
+                70.6919,
+                70.6377,
+                70.6512,
+                70.7745,
+                70.703,
+                70.7552
+              ],
+              "device_memory_copy_gb_s": [
+                552.491,
+                552.577,
+                551.996,
+                552.364,
+                551.751,
+                551.705,
+                553.315,
+                553.754,
+                552.364,
+                552.91,
+                553.699,
+                552.992,
+                553.763,
+                551.982,
+                553.366,
+                552.773,
+                554.115,
+                553.699,
+                552.914,
+                552.445
+              ],
+              "h2d_gb_s": [
+                27.9607,
+                27.997,
+                27.9975,
+                27.9948,
+                27.9965,
+                27.9959,
+                27.9966,
+                27.9959,
+                27.9953,
+                27.9886
+              ],
+              "d2h_gb_s": [
+                28.2488,
+                28.2527,
+                28.2544,
+                28.2524,
+                28.2554,
+                28.257,
+                28.2569,
+                28.2597,
+                28.2733,
+                28.258
+              ]
+            }
+          },
+          "#2": {
+            "ok": true,
+            "device": "NVIDIA RTX PRO 4000 Blackwell",
+            "bf16_matmul_tflops_median": 71.52,
+            "bf16_matmul_tflops_cv_percent": 0.098,
+            "device_memory_copy_gb_s_median": 553.6,
+            "host_to_device_gb_s_median": 28.0,
+            "device_to_host_gb_s_median": 28.27,
+            "cuda_init_ms": 118.54,
+            "peak_gpu_memory_gib": 2.0,
+            "bench_total_s": 4.54,
+            "settings": {
+              "matrix_n": 8192,
+              "warmup": 10,
+              "rounds": 100,
+              "copy_bytes": 1073741824,
+              "copy_warmup": 3,
+              "copy_rounds": 20,
+              "transfer_bytes": 268435456,
+              "transfer_warmup": 2,
+              "transfer_rounds": 10
+            },
+            "raw": {
+              "matmul_ms": [
+                15.3873,
+                15.3839,
+                15.3696,
+                15.3575,
+                15.329,
+                15.2955,
+                15.3089,
+                15.3323,
+                15.338,
+                15.3419,
+                15.3646,
+                15.3695,
+                15.3703,
+                15.361,
+                15.3602,
+                15.3622,
+                15.3705,
+                15.3708,
+                15.3498,
+                15.3725,
+                15.3781,
+                15.3653,
+                15.3596,
+                15.3852,
+                15.3658,
+                15.3678,
+                15.3885,
+                15.3624,
+                15.3737,
+                15.3832,
+                15.3812,
+                15.3694,
+                15.3823,
+                15.3767,
+                15.3804,
+                15.3822,
+                15.3709,
+                15.3739,
+                15.3702,
+                15.3798,
+                15.3653,
+                15.3636,
+                15.3718,
+                15.3835,
+                15.3801,
+                15.3875,
+                15.3681,
+                15.366,
+                15.3789,
+                15.3657,
+                15.3825,
+                15.3702,
+                15.3775,
+                15.3845,
+                15.372,
+                15.3727,
+                15.3659,
+                15.3738,
+                15.3716,
+                15.372,
+                15.3697,
+                15.381,
+                15.3822,
+                15.3774,
+                15.3694,
+                15.3851,
+                15.3788,
+                15.3868,
+                15.3651,
+                15.3837,
+                15.3762,
+                15.377,
+                15.3892,
+                15.3688,
+                15.3685,
+                15.3772,
+                15.3917,
+                15.3702,
+                15.3735,
+                15.3666,
+                15.3813,
+                15.3759,
+                15.3863,
+                15.3713,
+                15.3815,
+                15.3829,
+                15.3918,
+                15.3748,
+                15.3818,
+                15.371,
+                15.3794,
+                15.3844,
+                15.3716,
+                15.3851,
+                15.3775,
+                15.3899,
+                15.3809,
+                15.3682,
+                15.3702,
+                15.3773
+              ],
+              "bf16_tflops": [
+                71.4558,
+                71.4717,
+                71.5379,
+                71.5943,
+                71.7276,
+                71.8847,
+                71.8216,
+                71.7122,
+                71.6855,
+                71.6673,
+                71.5615,
+                71.5385,
+                71.535,
+                71.5782,
+                71.5817,
+                71.5724,
+                71.5338,
+                71.5323,
+                71.6302,
+                71.5247,
+                71.4986,
+                71.558,
+                71.5844,
+                71.4658,
+                71.556,
+                71.5463,
+                71.4502,
+                71.5715,
+                71.5189,
+                71.4748,
+                71.4839,
+                71.5391,
+                71.4791,
+                71.5052,
+                71.4879,
+                71.4794,
+                71.532,
+                71.5181,
+                71.5352,
+                71.4904,
+                71.5579,
+                71.5661,
+                71.5277,
+                71.4736,
+                71.4893,
+                71.4549,
+                71.5451,
+                71.5546,
+                71.4948,
+                71.5563,
+                71.4781,
+                71.5354,
+                71.5015,
+                71.4689,
+                71.5269,
+                71.5235,
+                71.5554,
+                71.5186,
+                71.529,
+                71.5268,
+                71.5378,
+                71.4852,
+                71.4793,
+                71.5016,
+                71.539,
+                71.4662,
+                71.4955,
+                71.4582,
+                71.5589,
+                71.4726,
+                71.5076,
+                71.5035,
+                71.4469,
+                71.542,
+                71.543,
+                71.5025,
+                71.4355,
+                71.5354,
+                71.5199,
+                71.5521,
+                71.4836,
+                71.5089,
+                71.4604,
+                71.5303,
+                71.4829,
+                71.4763,
+                71.4349,
+                71.5137,
+                71.4815,
+                71.5317,
+                71.4924,
+                71.4692,
+                71.5287,
+                71.4662,
+                71.5012,
+                71.4439,
+                71.4854,
+                71.5448,
+                71.5351,
+                71.502
+              ],
+              "device_memory_copy_gb_s": [
+                552.455,
+                553.731,
+                553.334,
+                552.841,
+                551.71,
+                553.813,
+                553.512,
+                554.12,
+                553.106,
+                554.587,
+                552.914,
+                553.909,
+                553.795,
+                553.229,
+                553.813,
+                552.946,
+                553.699,
+                554.724,
+                553.215,
+                554.019
+              ],
+              "h2d_gb_s": [
+                28.0075,
+                27.995,
+                28.0161,
+                27.9995,
+                28.0156,
+                27.9943,
+                27.761,
+                28.0013,
+                28.0088,
+                28.0178
+              ],
+              "d2h_gb_s": [
+                28.2625,
+                28.2579,
+                28.274,
+                28.2435,
+                28.2678,
+                28.2623,
+                28.2688,
+                28.2678,
+                28.2752,
+                28.276
+              ]
+            }
+          },
+          "#3": {
+            "ok": true,
+            "device": "NVIDIA RTX PRO 4000 Blackwell",
+            "bf16_matmul_tflops_median": 69.87,
+            "bf16_matmul_tflops_cv_percent": 0.358,
+            "device_memory_copy_gb_s_median": 553.1,
+            "host_to_device_gb_s_median": 27.96,
+            "device_to_host_gb_s_median": 28.26,
+            "cuda_init_ms": 167.929,
+            "peak_gpu_memory_gib": 2.0,
+            "bench_total_s": 4.39,
+            "settings": {
+              "matrix_n": 8192,
+              "warmup": 10,
+              "rounds": 100,
+              "copy_bytes": 1073741824,
+              "copy_warmup": 3,
+              "copy_rounds": 20,
+              "transfer_bytes": 268435456,
+              "transfer_warmup": 2,
+              "transfer_rounds": 10
+            },
+            "raw": {
+              "matmul_ms": [
+                15.8185,
+                15.8172,
+                15.7572,
+                15.5964,
+                15.5286,
+                15.5288,
+                15.4966,
+                15.5861,
+                15.6187,
+                15.6812,
+                15.6727,
+                15.7492,
+                15.7539,
+                15.7599,
+                15.7735,
+                15.7367,
+                15.7533,
+                15.8098,
+                15.771,
+                15.7832,
+                15.7761,
+                15.7666,
+                15.7288,
+                15.7368,
+                15.7221,
+                15.8497,
+                15.7719,
+                15.749,
+                15.7392,
+                15.7803,
+                15.7973,
+                15.7741,
+                15.7386,
+                15.7226,
+                15.7796,
+                15.7517,
+                15.7388,
+                15.7221,
+                15.7808,
+                15.7808,
+                15.7313,
+                15.7516,
+                15.7251,
+                15.7563,
+                15.7864,
+                15.7596,
+                15.7651,
+                15.7564,
+                15.7521,
+                15.7368,
+                15.7375,
+                15.7491,
+                15.7378,
+                15.7372,
+                15.7286,
+                15.7517,
+                15.7693,
+                15.7803,
+                15.7581,
+                15.7397,
+                15.7439,
+                15.7521,
+                15.7232,
+                15.7395,
+                15.7494,
+                15.6876,
+                15.6795,
+                15.6867,
+                15.6679,
+                15.6641,
+                15.668,
+                15.6677,
+                15.6784,
+                15.662,
+                15.6636,
+                15.71,
+                15.7428,
+                15.7321,
+                15.7143,
+                15.7168,
+                15.7282,
+                15.7249,
+                15.6942,
+                15.7098,
+                15.717,
+                15.7142,
+                15.7149,
+                15.7169,
+                15.7213,
+                15.7272,
+                15.7284,
+                15.7236,
+                15.721,
+                15.7318,
+                15.7103,
+                15.7133,
+                15.722,
+                15.706,
+                15.7133,
+                15.7403
+              ],
+              "bf16_tflops": [
+                69.5078,
+                69.5139,
+                69.7784,
+                70.4979,
+                70.8057,
+                70.8048,
+                70.9516,
+                70.5443,
+                70.397,
+                70.1166,
+                70.1546,
+                69.8137,
+                69.793,
+                69.7665,
+                69.7062,
+                69.8692,
+                69.7956,
+                69.5464,
+                69.7174,
+                69.6634,
+                69.6949,
+                69.7369,
+                69.9044,
+                69.869,
+                69.9339,
+                69.371,
+                69.7132,
+                69.8147,
+                69.8583,
+                69.6761,
+                69.6012,
+                69.7037,
+                69.861,
+                69.9318,
+                69.6791,
+                69.8028,
+                69.8599,
+                69.9341,
+                69.6739,
+                69.6739,
+                69.8933,
+                69.8034,
+                69.9209,
+                69.7825,
+                69.6492,
+                69.7679,
+                69.7436,
+                69.7821,
+                69.801,
+                69.8687,
+                69.8658,
+                69.8143,
+                69.8646,
+                69.8671,
+                69.9051,
+                69.8028,
+                69.7246,
+                69.6764,
+                69.7742,
+                69.8559,
+                69.8373,
+                69.8011,
+                69.9293,
+                69.8567,
+                69.8127,
+                70.0877,
+                70.1241,
+                70.0922,
+                70.1761,
+                70.1931,
+                70.1755,
+                70.1768,
+                70.1291,
+                70.2027,
+                70.1953,
+                69.9878,
+                69.8421,
+                69.8897,
+                69.9687,
+                69.9577,
+                69.9072,
+                69.9219,
+                70.0583,
+                69.9888,
+                69.9567,
+                69.9694,
+                69.9663,
+                69.9573,
+                69.9375,
+                69.9116,
+                69.9062,
+                69.9273,
+                69.9389,
+                69.8911,
+                69.9867,
+                69.9733,
+                69.9344,
+                70.0059,
+                69.9734,
+                69.8532
+              ],
+              "device_memory_copy_gb_s": [
+                551.741,
+                554.037,
+                553.261,
+                552.928,
+                552.141,
+                552.819,
+                553.042,
+                553.964,
+                554.513,
+                553.672,
+                553.065,
+                554.01,
+                553.302,
+                552.755,
+                553.407,
+                552.159,
+                552.0,
+                553.923,
+                553.188,
+                552.814
+              ],
+              "h2d_gb_s": [
+                27.9556,
+                27.9679,
+                27.963,
+                27.9508,
+                27.9585,
+                27.9419,
+                27.9568,
+                27.9679,
+                27.9703,
+                27.9655
+              ],
+              "d2h_gb_s": [
+                28.2663,
+                28.2675,
+                28.2635,
+                28.259,
+                28.2561,
+                28.2629,
+                28.2626,
+                28.2681,
+                28.2666,
+                28.2692
+              ]
+            }
+          }
+        },
+        "instances_tested": 3,
+        "spread_between_the_instances_tested": {
+          "tflops_median_percent": 2.33,
+          "device_copy_median_percent": 0.14
+        }
+      }
+    },
+    {
+      "id": "B5",
+      "name": "B5 stop and start the fleet",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "The fleet is stopped in parallel until stopped, then started until running; auto_terminate_at does not change.",
+      "duration_ms": 25236,
+      "observed": {
+        "#1": {
+          "stop_status": 200,
+          "stop_ms_to_stopped": 2443,
+          "start_status": 200,
+          "start_code": null,
+          "start_sends": 1,
+          "start_ms_to_running": 13237,
+          "auto_terminate_at_unchanged": true
+        },
+        "#2": {
+          "stop_status": 200,
+          "stop_ms_to_stopped": 3062,
+          "start_status": 200,
+          "start_code": null,
+          "start_sends": 2,
+          "start_ms_to_running": 14290,
+          "auto_terminate_at_unchanged": true
+        },
+        "#3": {
+          "stop_status": 200,
+          "stop_ms_to_stopped": 3611,
+          "start_status": 200,
+          "start_code": null,
+          "start_sends": 2,
+          "start_ms_to_running": 15608,
+          "auto_terminate_at_unchanged": true
+        }
+      }
+    },
+    {
+      "id": "B6",
+      "name": "B6 delete three times",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "DELETE sent three times to one instance answers 200 each time, and the instance ends terminating or terminated.",
+      "duration_ms": 1406,
+      "observed": {
+        "#1": [
+          {
+            "send": 1,
+            "status": 200,
+            "code": null,
+            "instance_status": "terminating",
+            "ended_at": null
+          },
+          {
+            "send": 2,
+            "status": 200,
+            "code": null,
+            "instance_status": "terminating",
+            "ended_at": null
+          },
+          {
+            "send": 3,
+            "status": 200,
+            "code": null,
+            "instance_status": "terminating",
+            "ended_at": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "name": "E2 stop and delete at the same moment",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "Stop and DELETE sent at the same moment: DELETE answers 200, stop answers 200 or 409 invalid_instance_state; the instance ends, and no running charge line starts after it ended.",
+      "duration_ms": 4719,
+      "observed": {
+        "answers": {
+          "stop": {
+            "status": 200,
+            "code": null,
+            "instance_status": "terminating",
+            "sent_offset_ms": 19,
+            "ms": 944
+          },
+          "delete": {
+            "status": 200,
+            "code": null,
+            "instance_status": "terminating",
+            "sent_offset_ms": 35,
+            "ms": 979
+          }
+        },
+        "stop_answered_503": false,
+        "final_status": "terminating",
+        "ended_at": null,
+        "instances_of_2_left_live": 0,
+        "charges_check_status": "PASS",
+        "charges_check": {
+          "settled": true,
+          "running_lines_starting_after_ended_at": 0
+        }
+      }
+    },
+    {
+      "id": "C-RUNWAY",
+      "name": "C-RUNWAY look-ahead refusal",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "With the limit-test key below its cap and its first instance running, a second create answers 402 budget_exhausted, because the part of the cap left cannot cover the minimum running time of both; nothing is created.",
+      "duration_ms": 1841,
+      "observed": {
+        "create": {
+          "status": 402,
+          "code": "budget_exhausted",
+          "request_id_present": true
+        },
+        "below_limit_before": true,
+        "below_limit_after": true,
+        "look_ahead_at_create": {
+          "quote_status": 200,
+          "below_limit": true,
+          "left_covers_one_instance": true,
+          "left_covers_two_instances": false
+        }
+      }
+    },
+    {
+      "id": "C-STOP",
+      "name": "C-STOP spending cap stop",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "Once the limit-test key reaches its cap, the instance is stopped; at the stop the overshoot is at most one billing cycle at the running rate, taken from the instance's own charge lines; no running charge line ends after the stop.",
+      "duration_ms": 1093516,
+      "observed": {
+        "create_status": 201,
+        "create_sends": 1,
+        "stopped_seen_t_ms": 1091121,
+        "gap_seconds_upper_bound": 0.0,
+        "ended_instead": null,
+        "poll_interval_ms_max": 18654,
+        "within_bound": true,
+        "longest_running_line_seconds": 301,
+        "last_running_line_seconds": 1,
+        "charge_lines_read": true,
+        "stop_limit_ms": 2400000,
+        "charges_check_status": "PASS",
+        "waited_after_limit_ms": null,
+        "limits_polls": [
+          {
+            "t_ms": 8373,
+            "status": "running"
+          },
+          {
+            "t_ms": 15561,
+            "status": "running"
+          },
+          {
+            "t_ms": 19653,
+            "status": "running"
+          },
+          {
+            "t_ms": 24079,
+            "status": "running"
+          },
+          {
+            "t_ms": 28259,
+            "status": "running"
+          },
+          {
+            "t_ms": 39005,
+            "status": "running"
+          },
+          {
+            "t_ms": 47359,
+            "status": "running"
+          },
+          {
+            "t_ms": 55075,
+            "status": "running"
+          },
+          {
+            "t_ms": 61770,
+            "status": "running"
+          },
+          {
+            "t_ms": 67976,
+            "status": "running"
+          },
+          {
+            "t_ms": 73274,
+            "status": "running"
+          },
+          {
+            "t_ms": 78173,
+            "status": "running"
+          },
+          {
+            "t_ms": 82156,
+            "status": "running"
+          },
+          {
+            "t_ms": 86526,
+            "status": "running"
+          },
+          {
+            "t_ms": 90863,
+            "status": "running"
+          },
+          {
+            "t_ms": 111628,
+            "status": "running"
+          },
+          {
+            "t_ms": 121114,
+            "status": "running"
+          },
+          {
+            "t_ms": 128306,
+            "status": "running"
+          },
+          {
+            "t_ms": 133453,
+            "status": "running"
+          },
+          {
+            "t_ms": 138082,
+            "status": "running"
+          },
+          {
+            "t_ms": 142252,
+            "status": "running"
+          },
+          {
+            "t_ms": 146338,
+            "status": "running"
+          },
+          {
+            "t_ms": 150565,
+            "status": "running"
+          },
+          {
+            "t_ms": 167376,
+            "status": "running"
+          },
+          {
+            "t_ms": 177388,
+            "status": "running"
+          },
+          {
+            "t_ms": 185260,
+            "status": "running"
+          },
+          {
+            "t_ms": 191619,
+            "status": "running"
+          },
+          {
+            "t_ms": 197241,
+            "status": "running"
+          },
+          {
+            "t_ms": 201177,
+            "status": "running"
+          },
+          {
+            "t_ms": 205266,
+            "status": "running"
+          },
+          {
+            "t_ms": 209613,
+            "status": "running"
+          },
+          {
+            "t_ms": 226328,
+            "status": "running"
+          },
+          {
+            "t_ms": 236464,
+            "status": "running"
+          },
+          {
+            "t_ms": 244690,
+            "status": "running"
+          },
+          {
+            "t_ms": 251191,
+            "status": "running"
+          },
+          {
+            "t_ms": 256337,
+            "status": "running"
+          },
+          {
+            "t_ms": 260547,
+            "status": "running"
+          },
+          {
+            "t_ms": 264619,
+            "status": "running"
+          },
+          {
+            "t_ms": 268743,
+            "status": "running"
+          },
+          {
+            "t_ms": 285421,
+            "status": "running"
+          },
+          {
+            "t_ms": 295751,
+            "status": "running"
+          },
+          {
+            "t_ms": 303053,
+            "status": "running"
+          },
+          {
+            "t_ms": 309193,
+            "status": "running"
+          },
+          {
+            "t_ms": 314084,
+            "status": "running"
+          },
+          {
+            "t_ms": 318676,
+            "status": "running"
+          },
+          {
+            "t_ms": 322808,
+            "status": "running"
+          },
+          {
+            "t_ms": 326692,
+            "status": "running"
+          },
+          {
+            "t_ms": 332493,
+            "status": "running"
+          },
+          {
+            "t_ms": 347596,
+            "status": "running"
+          },
+          {
+            "t_ms": 357940,
+            "status": "running"
+          },
+          {
+            "t_ms": 365799,
+            "status": "running"
+          },
+          {
+            "t_ms": 371289,
+            "status": "running"
+          },
+          {
+            "t_ms": 376578,
+            "status": "running"
+          },
+          {
+            "t_ms": 380791,
+            "status": "running"
+          },
+          {
+            "t_ms": 384880,
+            "status": "running"
+          },
+          {
+            "t_ms": 388928,
+            "status": "running"
+          },
+          {
+            "t_ms": 405929,
+            "status": "running"
+          },
+          {
+            "t_ms": 416147,
+            "status": "running"
+          },
+          {
+            "t_ms": 424298,
+            "status": "running"
+          },
+          {
+            "t_ms": 430848,
+            "status": "running"
+          },
+          {
+            "t_ms": 436219,
+            "status": "running"
+          },
+          {
+            "t_ms": 440296,
+            "status": "running"
+          },
+          {
+            "t_ms": 444264,
+            "status": "running"
+          },
+          {
+            "t_ms": 448202,
+            "status": "running"
+          },
+          {
+            "t_ms": 465068,
+            "status": "running"
+          },
+          {
+            "t_ms": 476738,
+            "status": "running"
+          },
+          {
+            "t_ms": 483739,
+            "status": "running"
+          },
+          {
+            "t_ms": 489521,
+            "status": "running"
+          },
+          {
+            "t_ms": 494324,
+            "status": "running"
+          },
+          {
+            "t_ms": 498865,
+            "status": "running"
+          },
+          {
+            "t_ms": 502846,
+            "status": "running"
+          },
+          {
+            "t_ms": 506940,
+            "status": "running"
+          },
+          {
+            "t_ms": 510933,
+            "status": "running"
+          },
+          {
+            "t_ms": 526584,
+            "status": "running"
+          },
+          {
+            "t_ms": 536720,
+            "status": "running"
+          },
+          {
+            "t_ms": 544792,
+            "status": "running"
+          },
+          {
+            "t_ms": 551396,
+            "status": "running"
+          },
+          {
+            "t_ms": 556378,
+            "status": "running"
+          },
+          {
+            "t_ms": 560649,
+            "status": "running"
+          },
+          {
+            "t_ms": 564665,
+            "status": "running"
+          },
+          {
+            "t_ms": 568668,
+            "status": "running"
+          },
+          {
+            "t_ms": 585437,
+            "status": "running"
+          },
+          {
+            "t_ms": 596063,
+            "status": "running"
+          },
+          {
+            "t_ms": 603295,
+            "status": "running"
+          },
+          {
+            "t_ms": 609345,
+            "status": "running"
+          },
+          {
+            "t_ms": 614291,
+            "status": "running"
+          },
+          {
+            "t_ms": 618849,
+            "status": "running"
+          },
+          {
+            "t_ms": 622813,
+            "status": "running"
+          },
+          {
+            "t_ms": 626946,
+            "status": "running"
+          },
+          {
+            "t_ms": 631754,
+            "status": "running"
+          },
+          {
+            "t_ms": 647124,
+            "status": "running"
+          },
+          {
+            "t_ms": 657129,
+            "status": "running"
+          },
+          {
+            "t_ms": 665149,
+            "status": "running"
+          },
+          {
+            "t_ms": 671517,
+            "status": "running"
+          },
+          {
+            "t_ms": 677018,
+            "status": "running"
+          },
+          {
+            "t_ms": 681050,
+            "status": "running"
+          },
+          {
+            "t_ms": 685062,
+            "status": "running"
+          },
+          {
+            "t_ms": 689299,
+            "status": "running"
+          },
+          {
+            "t_ms": 706479,
+            "status": "running"
+          },
+          {
+            "t_ms": 716878,
+            "status": "running"
+          },
+          {
+            "t_ms": 725021,
+            "status": "running"
+          },
+          {
+            "t_ms": 731501,
+            "status": "running"
+          },
+          {
+            "t_ms": 736507,
+            "status": "running"
+          },
+          {
+            "t_ms": 740517,
+            "status": "running"
+          },
+          {
+            "t_ms": 744431,
+            "status": "running"
+          },
+          {
+            "t_ms": 748734,
+            "status": "running"
+          },
+          {
+            "t_ms": 765311,
+            "status": "running"
+          },
+          {
+            "t_ms": 776583,
+            "status": "running"
+          },
+          {
+            "t_ms": 783699,
+            "status": "running"
+          },
+          {
+            "t_ms": 789516,
+            "status": "running"
+          },
+          {
+            "t_ms": 794311,
+            "status": "running"
+          },
+          {
+            "t_ms": 798757,
+            "status": "running"
+          },
+          {
+            "t_ms": 802664,
+            "status": "running"
+          },
+          {
+            "t_ms": 806679,
+            "status": "running"
+          },
+          {
+            "t_ms": 810842,
+            "status": "running"
+          },
+          {
+            "t_ms": 826969,
+            "status": "running"
+          },
+          {
+            "t_ms": 836589,
+            "status": "running"
+          },
+          {
+            "t_ms": 844975,
+            "status": "running"
+          },
+          {
+            "t_ms": 851438,
+            "status": "running"
+          },
+          {
+            "t_ms": 856465,
+            "status": "running"
+          },
+          {
+            "t_ms": 860600,
+            "status": "running"
+          },
+          {
+            "t_ms": 864522,
+            "status": "running"
+          },
+          {
+            "t_ms": 868958,
+            "status": "running"
+          },
+          {
+            "t_ms": 885657,
+            "status": "running"
+          },
+          {
+            "t_ms": 896016,
+            "status": "running"
+          },
+          {
+            "t_ms": 903383,
+            "status": "running"
+          },
+          {
+            "t_ms": 909377,
+            "status": "running"
+          },
+          {
+            "t_ms": 914169,
+            "status": "running"
+          },
+          {
+            "t_ms": 918625,
+            "status": "running"
+          },
+          {
+            "t_ms": 922596,
+            "status": "running"
+          },
+          {
+            "t_ms": 926484,
+            "status": "running"
+          },
+          {
+            "t_ms": 934899,
+            "status": "running"
+          },
+          {
+            "t_ms": 951417,
+            "status": "running"
+          },
+          {
+            "t_ms": 959796,
+            "status": "running"
+          },
+          {
+            "t_ms": 966625,
+            "status": "running"
+          },
+          {
+            "t_ms": 972006,
+            "status": "running"
+          },
+          {
+            "t_ms": 977003,
+            "status": "running"
+          },
+          {
+            "t_ms": 980951,
+            "status": "running"
+          },
+          {
+            "t_ms": 984971,
+            "status": "running"
+          },
+          {
+            "t_ms": 988913,
+            "status": "running"
+          },
+          {
+            "t_ms": 1005787,
+            "status": "running"
+          },
+          {
+            "t_ms": 1016232,
+            "status": "running"
+          },
+          {
+            "t_ms": 1024731,
+            "status": "running"
+          },
+          {
+            "t_ms": 1031518,
+            "status": "running"
+          },
+          {
+            "t_ms": 1036618,
+            "status": "running"
+          },
+          {
+            "t_ms": 1040645,
+            "status": "running"
+          },
+          {
+            "t_ms": 1044631,
+            "status": "running"
+          },
+          {
+            "t_ms": 1048644,
+            "status": "running"
+          },
+          {
+            "t_ms": 1065491,
+            "status": "running"
+          },
+          {
+            "t_ms": 1076737,
+            "status": "running"
+          },
+          {
+            "t_ms": 1084977,
+            "status": "running"
+          },
+          {
+            "t_ms": 1091121,
+            "status": "stopped"
+          }
+        ],
+        "charges_check": {
+          "settled": true,
+          "stop_seen_at": 1797609763,
+          "stop_seen_clock": "server Date header",
+          "running_lines": 5,
+          "running_lines_ending_after_stop": 0,
+          "running_lines_starting_after_stop": 0
+        },
+        "limit_seen_t_ms": 1091121,
+        "used_at_or_above_limit_at_stop": true,
+        "cap_overshoot_percent": 0.75,
+        "overshoot_share_of_bound": 0.027,
+        "bound_rule": "one billing cycle at the running rate, from the instance's own charge lines (the longest and the last running line), plus the stopped lines read right after the stop",
+        "look_ahead_at_create": {
+          "quote_status": 200,
+          "below_limit": true,
+          "left_covers_one_instance": true,
+          "left_covers_two_instances": false
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "name": "C2 refused at the cap",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "A create and a start with the limit-test key at its cap answer 402 budget_exhausted.",
+      "duration_ms": 1681,
+      "observed": {
+        "create": {
+          "status": 402,
+          "code": "budget_exhausted"
+        },
+        "start": {
+          "status": 402,
+          "code": "budget_exhausted"
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "name": "C3 delete at the cap",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "A DELETE with the limit-test key at its cap answers 200.",
+      "duration_ms": 1164,
+      "observed": {
+        "status": 200,
+        "code": null,
+        "instance_status": "terminating"
+      }
+    },
+    {
+      "id": "B7",
+      "name": "B7 automatic delete",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "An instance the test does not delete ends by itself at auto_terminate_at or shortly after.",
+      "duration_ms": 1573833,
+      "observed": {
+        "auto_terminate_at": 1797610938,
+        "first_seen_status": "terminated",
+        "first_seen_at": 1797611010,
+        "ended_at": 1797611002,
+        "gap_seconds_seen": 72.0,
+        "gap_seconds_ended_at": 64,
+        "polls": 344,
+        "lag_bound_seconds": 2400
+      }
+    },
+    {
+      "id": "D1",
+      "name": "D1 quote equals charge",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "For each instance, every charge line equals its rate from the quote times its own period, within the smallest amount the API reports per line; the net difference is reported in seconds.",
+      "duration_ms": 9681,
+      "observed": {
+        "fleet-1": {
+          "status": "PASS",
+          "settled": true,
+          "settle_rule": "terminated, and the same lines on two reads one poll apart",
+          "charge_reads": 2,
+          "charges_read": true,
+          "charge_lines": 4,
+          "running_seconds": 113,
+          "stopped_seconds": 8,
+          "started_at": 1797608533,
+          "ended_at": 1797608866,
+          "lifetime_seconds": 333,
+          "billed_seconds": 121,
+          "basis": "seconds",
+          "net_difference_seconds": 0.148,
+          "net_difference_running_seconds": 0.451,
+          "lines_outside_tolerance": 0,
+          "lines": [
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608661,
+              "period_end_at": 1797608665,
+              "seconds": 4,
+              "basis": "seconds",
+              "deviation_seconds": -0.3,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "stopped",
+              "period_start_at": 1797608643,
+              "period_end_at": 1797608651,
+              "seconds": 8,
+              "basis": "seconds",
+              "deviation_seconds": -0.303,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608556,
+              "period_end_at": 1797608643,
+              "seconds": 87,
+              "basis": "seconds",
+              "deviation_seconds": 0.371,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608533,
+              "period_end_at": 1797608556,
+              "seconds": 22,
+              "basis": "seconds",
+              "deviation_seconds": 0.38,
+              "within_tolerance": true
+            }
+          ],
+          "sum_within_tolerance": true,
+          "quote_and_instance_agree": true,
+          "line_tolerance_rule": "a line with a period in milliseconds: the smallest amount the API reports; a line with a period in whole seconds: one second of the line's own rate plus that amount"
+        },
+        "fleet-3": {
+          "status": "PASS",
+          "settled": true,
+          "settle_rule": "last period_end_at reaches ended_at",
+          "charge_reads": 1,
+          "charges_read": true,
+          "charge_lines": 12,
+          "running_seconds": 2446,
+          "stopped_seconds": 17,
+          "started_at": 1797608538,
+          "ended_at": 1797611002,
+          "lifetime_seconds": 2464,
+          "billed_seconds": 2463,
+          "basis": "seconds",
+          "net_difference_seconds": -0.837,
+          "net_difference_running_seconds": -0.705,
+          "lines_outside_tolerance": 0,
+          "lines": [
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797610964,
+              "period_end_at": 1797611003,
+              "seconds": 40,
+              "basis": "seconds",
+              "deviation_seconds": -0.43,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797610663,
+              "period_end_at": 1797610964,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": -0.189,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797610362,
+              "period_end_at": 1797610663,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": -0.027,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797610061,
+              "period_end_at": 1797610362,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": -0.274,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797609759,
+              "period_end_at": 1797610061,
+              "seconds": 302,
+              "basis": "seconds",
+              "deviation_seconds": 0.289,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797609458,
+              "period_end_at": 1797609759,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": -0.084,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797609157,
+              "period_end_at": 1797609458,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": 0.11,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608856,
+              "period_end_at": 1797609157,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": -0.115,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608663,
+              "period_end_at": 1797608856,
+              "seconds": 193,
+              "basis": "seconds",
+              "deviation_seconds": 0.029,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "stopped",
+              "period_start_at": 1797608643,
+              "period_end_at": 1797608660,
+              "seconds": 17,
+              "basis": "seconds",
+              "deviation_seconds": -0.132,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608555,
+              "period_end_at": 1797608643,
+              "seconds": 88,
+              "basis": "seconds",
+              "deviation_seconds": -0.141,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608538,
+              "period_end_at": 1797608555,
+              "seconds": 17,
+              "basis": "seconds",
+              "deviation_seconds": 0.127,
+              "within_tolerance": true
+            }
+          ],
+          "sum_within_tolerance": true,
+          "quote_and_instance_agree": true,
+          "line_tolerance_rule": "a line with a period in milliseconds: the smallest amount the API reports; a line with a period in whole seconds: one second of the line's own rate plus that amount"
+        },
+        "fleet-2": {
+          "status": "PASS",
+          "settled": true,
+          "settle_rule": "terminated, and the same lines on two reads one poll apart",
+          "charge_reads": 2,
+          "charges_read": true,
+          "charge_lines": 4,
+          "running_seconds": 107,
+          "stopped_seconds": 13,
+          "started_at": 1797608543,
+          "ended_at": 1797608866,
+          "lifetime_seconds": 323,
+          "billed_seconds": 120,
+          "basis": "seconds",
+          "net_difference_seconds": -0.818,
+          "net_difference_running_seconds": -0.616,
+          "lines_outside_tolerance": 0,
+          "lines": [
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608662,
+              "period_end_at": 1797608669,
+              "seconds": 7,
+              "basis": "seconds",
+              "deviation_seconds": -0.169,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "stopped",
+              "period_start_at": 1797608642,
+              "period_end_at": 1797608655,
+              "seconds": 13,
+              "basis": "seconds",
+              "deviation_seconds": -0.202,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608556,
+              "period_end_at": 1797608642,
+              "seconds": 87,
+              "basis": "seconds",
+              "deviation_seconds": -0.158,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608543,
+              "period_end_at": 1797608556,
+              "seconds": 13,
+              "basis": "seconds",
+              "deviation_seconds": -0.289,
+              "within_tolerance": true
+            }
+          ],
+          "sum_within_tolerance": true,
+          "quote_and_instance_agree": true,
+          "line_tolerance_rule": "a line with a period in milliseconds: the smallest amount the API reports; a line with a period in whole seconds: one second of the line's own rate plus that amount"
+        },
+        "limit-test-1": {
+          "status": "PASS",
+          "settled": true,
+          "settle_rule": "terminated, and the same lines on two reads one poll apart",
+          "charge_reads": 2,
+          "charges_read": true,
+          "charge_lines": 6,
+          "running_seconds": 1083,
+          "stopped_seconds": 5,
+          "started_at": 1797608678,
+          "ended_at": 1797609777,
+          "lifetime_seconds": 1099,
+          "billed_seconds": 1088,
+          "basis": "seconds",
+          "net_difference_seconds": 0.126,
+          "net_difference_running_seconds": -0.061,
+          "lines_outside_tolerance": 0,
+          "lines": [
+            {
+              "type": "charge",
+              "billed_status": "stopped",
+              "period_start_at": 1797609761,
+              "period_end_at": 1797609766,
+              "seconds": 5,
+              "basis": "seconds",
+              "deviation_seconds": 0.187,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797609760,
+              "period_end_at": 1797609761,
+              "seconds": 1,
+              "basis": "seconds",
+              "deviation_seconds": -0.087,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797609459,
+              "period_end_at": 1797609760,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": 0.277,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797609158,
+              "period_end_at": 1797609459,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": -0.137,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608857,
+              "period_end_at": 1797609158,
+              "seconds": 301,
+              "basis": "seconds",
+              "deviation_seconds": 0.096,
+              "within_tolerance": true
+            },
+            {
+              "type": "charge",
+              "billed_status": "running",
+              "period_start_at": 1797608678,
+              "period_end_at": 1797608857,
+              "seconds": 179,
+              "basis": "seconds",
+              "deviation_seconds": -0.21,
+              "within_tolerance": true
+            }
+          ],
+          "sum_within_tolerance": true,
+          "quote_and_instance_agree": true,
+          "line_tolerance_rule": "a line with a period in milliseconds: the smallest amount the API reports; a line with a period in whole seconds: one second of the line's own rate plus that amount"
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "name": "D2 three-way match",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "The sum of all charges of the run equals the GET /v1/compute/usage total of the run's window and the change of the account, within the smallest amount the API reports per line.",
+      "duration_ms": 1844,
+      "observed": {
+        "window": {
+          "start_time": 1797608226,
+          "end_time": 1797611350
+        },
+        "all_settled": true,
+        "charge_lines": 26,
+        "usage_status": 200,
+        "other_instances_in_window": 0,
+        "volumes": 0,
+        "usage_total_matches_charges": true,
+        "usage_difference_is_zero": true,
+        "account_change_matches_charges": true,
+        "account_change_difference_is_zero": true,
+        "three_way_match": true
+      }
+    },
+    {
+      "id": "E4",
+      "name": "E4 final sweep",
+      "status": "PASS",
+      "skip_reason": null,
+      "pass_rule": "After the cleanup, every instance whose name carries the run tag is terminating or terminated.",
+      "duration_ms": 2925,
+      "observed": {
+        "lists": {
+          "fleet": {
+            "status": 200,
+            "code": null,
+            "complete": true
+          },
+          "limit-test": {
+            "status": 200,
+            "code": null,
+            "complete": true
+          }
+        },
+        "instances": [
+          {
+            "status": "terminated",
+            "ended": true
+          },
+          {
+            "status": "terminated",
+            "ended": true
+          },
+          {
+            "status": "terminated",
+            "ended": true
+          },
+          {
+            "status": "terminated",
+            "ended": true
+          }
+        ],
+        "not_ended": 0
+      }
+    }
+  ],
+  "dropped_fields": 347
+}
